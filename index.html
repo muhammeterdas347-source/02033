@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonsuz Masal | Muhammet & Kardelen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #020005;
+            --neon-pink: #ff007f;
+            --neon-blue: #00f0ff;
+            --neon-purple: #7000ff;
+            --card-bg: rgba(10, 5, 20, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            perspective: 1000px;
+        }
+
+        /* Kozmik Canlı Arka Plan */
+        #space-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0d041e 0%, #020005 100%);
+        }
+
+        /* Ana Konteyner */
+        .app-container {
+            flex: 1;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 60px 20px 160px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        /* Sinematik Başlık Tasarımı */
+        .brand {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .brand h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--neon-pink), #fff, var(--neon-blue));
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: cosmicShine 6s ease infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 0, 127, 0.4));
+        }
+
+        @keyframes cosmicShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* İnteraktif 3D Neon Kart Yapısı */
+        .crystal-card {
+            position: relative;
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+            text-align: center;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease, opacity 0.5s ease;
+        }
+
+        /* Kartın Etrafındaki Dönen Sihirli Işık Çerçevesi */
+        .crystal-card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-pink), transparent, var(--neon-blue), transparent, var(--neon-purple));
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: 32px;
+            animation: borderGlow 12s linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .crystal-card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #ffffff, #b3a1cf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Sayfa Geçiş Dinamikleri */
+        .content-section {
+            display: none;
+            opacity: 0;
+        }
+
+        .content-section.active {
+            display: block;
+            opacity: 1;
+            animation: superFade 0.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes superFade {
+            from { opacity: 0; transform: scale(0.96) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Premium Fütüristik Sayaç */
+        .timer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .timer-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 20px 10px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timer-box::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.03), transparent);
+        }
+
+        .timer-box h3 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        .timer-box span {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.4;
+            display: block;
+            margin-top: 8px;
+        }
+
+        /* Estetik Polaroid Katmanları */
+        .gallery-stack {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .photo-card {
+            width: 170px;
+            background: #fff;
+            padding: 12px 12px 35px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            transform: rotate(-3deg) translateZ(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 2px;
+        }
+
+        .photo-card:nth-child(even) { transform: rotate(4deg) translateZ(10px); }
+        
+        .photo-card:hover {
+            transform: rotate(0deg) scale(1.15) translateY(-15px) translateZ(40px);
+            z-index: 10;
+            box-shadow: 0 35px 60px rgba(0,0,0,0.9);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            filter: contrast(105%);
+        }
+
+        .photo-card p {
+            color: #111;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        /* Minimalist Modern Müzik İstasyonları */
+        .track-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px 30px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .track-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--neon-blue);
+            transform: translateX(8px);
+        }
+
+        .track-card.playing {
+            border-color: var(--neon-pink);
+            background: rgba(255, 0, 127, 0.05);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.15);
+        }
+
+        .play-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .track-card.playing .play-icon {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Neon Küre Detayına Sahip Kusursuz Navigasyon */
+        .floating-nav {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(5, 2, 15, 0.6);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 100px;
+            padding: 6px;
+            display: flex;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            max-width: 95vw;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .floating-nav::-webkit-scrollbar { display: none; }
+
+        .nav-item {
+            padding: 14px 24px;
+            border-radius: 100px;
+            border: none;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+            color: #020005;
+            box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+        }
+
+        /* Kalp Nabız */
+        .heart-pulse {
+            font-size: 5rem;
+            margin: 10px 0 25px;
+            display: inline-block;
+            animation: pulse3d 1.2s infinite;
+            cursor: pointer;
+            filter: drop-shadow(0 0 25px var(--neon-pink));
+        }
+
+        @keyframes pulse3d {
+            0% { transform: scale(1) rotate(0deg); }
+            15% { transform: scale(1.2) rotate(-3deg); }
+            30% { transform: scale(1) rotate(0deg); }
+            45% { transform: scale(1.15) rotate(3deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 20px 140px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            opacity: 0.4;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 600px) {
+            .brand h1 { font-size: 2.8rem; }
+            .crystal-card { padding: 40px 20px; }
+            .timer-box { padding: 15px 5px; }
+            .timer-box h3 { font-size: 1.5rem; }
+            .photo-card { width: 140px; }
+            .photo-card img { height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="space-canvas"></canvas>
+
+    <div class="app-container">
+        <header class="brand">
+            <h1>Muhammet & Kardelen</h1>
+        </header>
+
+        <section id="home" class="content-section active">
+            <div class="crystal-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <div class="heart-pulse" onclick="createBurst(event)">💖</div>
+                <h2>Aşkın Miladı</h2>
+                <p style="font-weight: 300; opacity: 0.8; font-size: 0.95rem; letter-spacing: 0.5px;">Zaman çizgisindeki en güzel başlangıç; 2026.</p>
+                
+                <div class="timer-container">
+                    <div class="timer-box">
+                        <h3 id="d-val">00</h3>
+                        <span>Gün</span>
+                    </div>
+                    <div class="timer-box">
+                        <h3 id="h-val">00</h3>
+                        <span>Saat</span>
+                    </div>
+                    <div class="timer-box">
+                        <h3 id="m-val">00</h3>
+                        <span>Dakika</span>
+                    </div>
+                    <div class="timer-box">
+                        <h3 id="s-val">00</h3>
+                        <span>Saniye</span>
+                    </div>
+                </div>
+                <p style="font-weight: 300; opacity: 0.5; font-size: 0.85rem; font-style: italic;">Her saniye, sonsuzluğa atılan bir imza...</p>
+            </div>
+        </section>
+
+        <section id="stars" class="content-section">
+            <div class="crystal-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <h2>Göksel Bağ</h2>
+                <div style="margin: 40px 0;">
+                    <div style="font-size: 1.4rem; margin-bottom: 25px; font-family: 'Cinzel', serif;">
+                        <span style="color: var(--neon-blue); text-shadow: 0 0 15px var(--neon-blue);">♊ İkizler</span>
+                        <span style="opacity: 0.3; margin: 0 15px;">•</span>
+                        <span style="color: var(--neon-pink); text-shadow: 0 0 15px var(--neon-pink);">♑ Oğlak</span>
+                    </div>
+                    <p style="line-height: 2; font-weight: 300; font-size: 0.95rem; opacity: 0.85; padding: 0 15px;">
+                        İkizler'in evrene hayat veren neşeli rüzgarlarıyla, Oğlak'ın zirvelere meydan okuyan asil duruşu... Yıldızlar gökyüzünde bir kez karar verdi ve kaderlerimizi sonsuza dek birleştirdi.
+                    </p>
+                </div>
+                <div style="font-size: 2.5rem; letter-spacing: 20px; opacity: 0.7; color: var(--neon-blue);">✨💎✨</div>
+            </div>
+        </section>
+
+        <section id="gallery" class="content-section">
+            <div class="crystal-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <h2>Zamanı Durduran Anlar</h2>
+                <div class="gallery-stack">
+                    <div class="photo-card">
+                        <img src="3.jpg" alt="[Mutluluk]" onerror="this.src='https://via.placeholder.com/300/ff007f/fff?text=Sen'">
+                        <p>Seninle her an...</p>
+                    </div>
+                    <div class="photo-card">
+                        <img src="4.jpg" alt="[Huzur]" onerror="this.src='https://via.placeholder.com/300/00f0ff/fff?text=Biz'">
+                        <p>Gülüşünde saklıyım.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 40px; font-weight: 300; opacity: 0.6; font-size: 0.9rem;">Fotoğraflar eskir, hisler ise sonsuza dek taze kalır.</p>
+            </div>
+        </section>
+
+        <section id="music" class="content-section">
+            <div class="crystal-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <h2>Bizim Frekansımız</h2>
+                <div style="margin-top: 25px;">
+                    <div class="track-card" onclick="playSim(this)">
+                        <div>
+                            <p style="font-weight: 600; font-size: 0.95rem; text-align: left;">Yıldızların Altında</p>
+                            <p style="font-size: 0.75rem; opacity: 0.5; text-align: left;">Ruhumuzun Ortak Şarkısı</p>
+                        </div>
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="track-card" onclick="playSim(this)">
+                        <div>
+                            <p style="font-weight: 600; font-size: 0.95rem; text-align: left;">Sadece Seninle</p>
+                            <p style="font-size: 0.75rem; opacity: 0.5; text-align: left;">Kalbin Sessiz Ritmi</p>
+                        </div>
+                        <div class="play-icon">▶</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="quotes" class="content-section">
+            <div class="crystal-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <h2>Yüreğin Sesi</h2>
+                <p style="font-family: 'Cinzel', serif; font-size: 1.3rem; line-height: 2.4; margin: 30px 0; color: #fdfaff; font-weight: 500;">
+                    "Evrendeki tüm galaksiler sessizliğe gömüldüğünde bile, kalbim sadece senin adının harflerini yankılandırmaya devam edecek."
+                </p>
+                <div style="font-size: 2.5rem; filter: drop-shadow(0 0 15px var(--neon-pink));">🌹</div>
+            </div>
+        </section>
+
+        <section id="future" class="content-section">
+            <div class="crystal-card" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+                <h2>Sonsuz Döngü</h2>
+                <p style="line-height: 2.2; font-weight: 300; font-size: 1rem; opacity: 0.9; padding: 0 10px;">
+                    Kardelen çiçeği gibi kışın ayazına inat zarafetle baş kaldıran bu özel sevda, Muhammet’in koruyucu kalkanı altında, zamanın ve mekanın ötesinde her daim parlayacak.
+                </p>
+                <div style="font-size: 4rem; margin: 30px 0; filter: drop-shadow(0 0 20px rgba(0,240,255,0.4)); letter-spacing: 8px;">💍♾️</div>
+                <p style="font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--neon-pink);">Hikayemiz henüz yeni başlıyor.</p>
+            </div>
+        </section>
+    </div>
+
+    <nav class="floating-nav">
+        <button class="nav-item active" onclick="navigateSection('home', this)">Giriş</button>
+        <button class="nav-item" onclick="navigateSection('stars', this)">Yıldızlar</button>
+        <button class="nav-item" onclick="navigateSection('gallery', this)">Anılar</button>
+        <button class="nav-item" onclick="navigateSection('music', this)">Müzik</button>
+        <button class="nav-item" onclick="navigateSection('quotes', this)">Sözler</button>
+        <button class="nav-item" onclick="navigateSection('future', this)">Sonsuzluk</button>
+    </nav>
+
+    <footer>
+        Muhammet & Kardelen
+    </footer>
+
+    <script>
+        // Sayfa Değiştirme (Kusursuz Akış)
+        function navigateSection(id, btn) {
+            const current = document.querySelector('.content-section.active');
+            const target = document.getElementById(id);
+            if (current.id === id) return;
+
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            btn.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+
+            current.style.opacity = '0';
+            setTimeout(() => {
+                current.classList.remove('active');
+                target.classList.add('active');
+            }, 400);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Akıllı 3D Kart Eğilme Algoritması (Tilt Effect)
+        function tiltCard(event, card) {
+            const cardRect = card.getBoundingClientRect();
+            const cardX = event.clientX - cardRect.left - cardRect.width / 2;
+            const cardY = event.clientY - cardRect.top - cardRect.height / 2;
+            
+            const rotateX = (-cardY / cardRect.height) * 16; // Hassasiyet Ayarı
+            const rotateY = (cardX / cardRect.width) * 16;
+
+            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        }
+
+        function resetTilt(card) {
+            card.style.transform = `rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        }
+
+        // Mükemmel Milisaniyelik Sayaç
+        const targetDate = new Date("2026-01-01T00:00:00").getTime();
+        function updateClock() {
+            const diff = new Date().getTime() - targetDate;
+            if (diff > 0) {
+                document.getElementById('d-val').innerText = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                document.getElementById('h-val').innerText = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+                document.getElementById('m-val').innerText = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                document.getElementById('s-val').innerText = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Müzik Simülatörü Kontrolü
+        function playSim(element) {
+            const isPlaying = element.classList.contains('playing');
+            document.querySelectorAll('.track-card').forEach(c => {
+                c.classList.remove('playing');
+                c.querySelector('.play-icon').innerText = '▶';
+            });
+            if (!isPlaying) {
+                element.classList.add('playing');
+                element.querySelector('.play-icon').innerText = '⏸';
+            }
+        }
+
+        // Gelişmiş Kozmik Arka Plan Motoru (Canvas - Yıldızlar ve Kayan Yıldızlar)
+        const canvas = document.getElementById('space-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let shootingStars = [];
+
+        function initCosmos() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = [];
+            for (let i = 0; i < 120; i++) {
+                stars.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 1.2,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.02 + 0.005
+                });
+            }
+        }
+
+        function addShootingStar() {
+            if (shootingStars.length < 2 && Math.random() < 0.01) {
+                shootingStars.push({
+                    x: Math.random() * canvas.width * 0.7,
+                    y: 0,
+                    len: Math.random() * 80 + 40,
+                    speed: Math.random() * 10 + 7,
+                    size: Math.random() * 1.5 + 0.5
+                });
+            }
+        }
+
+        function animateCosmos() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Parlayan Sabit Yıldızlar
+            stars.forEach(s => {
+                s.alpha += s.speed;
+                if (s.alpha > 1 || s.alpha < 0) s.speed = -s.speed;
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.abs(s.alpha)})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Kayan Yıldız Motoru
+            addShootingStar();
+            shootingStars.forEach((sc, idx) => {
+                sc.x += sc.speed;
+                sc.y += sc.speed;
+                
+                ctx.strokeStyle = `linear-gradient(to right, #fff, transparent)`;
+                let gradient = ctx.createLinearGradient(sc.x, sc.y, sc.x - sc.len, sc.y - sc.len);
+                gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
+                gradient.addColorStop(1, "rgba(0, 240, 255, 0)");
+                
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = sc.size;
+                ctx.beginPath();
+                ctx.moveTo(sc.x, sc.y);
+                ctx.lineTo(sc.x - sc.len, sc.y - sc.len);
+                ctx.stroke();
+
+                if (sc.y > canvas.height || sc.x > canvas.width) {
+                    shootingStars.splice(idx, 1);
+                }
+            });
+
+            requestAnimationFrame(animateCosmos);
+        }
+
+        // Kalbe Tıklandığında Özel Efekt Patlaması (Bonus Pop)
+        function createBurst(e) {
+            for (let i = 0; i < 8; i++) {
+                shootingStars.push({
+                    x: e.clientX || window.innerWidth / 2,
+                    y: e.clientY || window.innerHeight / 3,
+                    len: Math.random() * 30 + 10,
+                    speed: Math.random() * 15 + 10,
+                    size: 2
+                });
+            }
+        }
+
+        window.addEventListener('resize', initCosmos);
+        initCosmos();
+        animateCosmos();
+    </script>
+</body>
+</html>
